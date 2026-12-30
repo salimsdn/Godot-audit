@@ -1,76 +1,96 @@
-# godot-audit
+# Godot Audit
 
-I made this because most anti reverse engineering tools are built for Unity, Unreal or big Windows binaries, and I couldn't find much for Godot. It's a small script that tells you what someone could easily read from your exported game.
-Since im a video game dev working on a Grand strategy game on godot for a year now, my game genre is the most pirated genre out there and there isnt much done to stop it.
+[![Tests](https://github.com/salimsdn/Godot-audit/actions/workflows/tests.yml/badge.svg)](https://github.com/salimsdn/Godot-audit/actions/workflows/tests.yml)
+![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white)
+![Zero dependencies](https://img.shields.io/badge/scan-zero%20dependencies-brightgreen)
 
-It checks for:
+**Inspect what a Godot game export may reveal.** Godot Audit scans `.pck` files,
+Godot executables with embedded packs, and project folders for readable scripts,
+likely hardcoded secrets, and plain JSON saves. It can also generate optional
+integrity-checking and save-handling GDScript helpers.
 
-- plain `.gd` scripts left in the pck
-- API keys, tokens and webhooks
-- save files stored as plain JSON
+> This is a lightweight inspection aid, not DRM, anti-cheat, or a substitute
+> for server-side validation. Use it only on games you own or have permission
+> to assess.
 
-You can also point `scan` at your project folder before you export, to catch keys before they end up in a build.
+## Quick start
 
-`harden` generates:
+Requires Python 3.8 or newer. Scanning uses only the Python standard library.
 
-- `integrity.gd`, an autoload that checks your build against a list of SHA-256 hashes signed with your private key. It also flags added DLLs, packs or an `override.cfg`.
-- encrypted save and load functions that keep a `.bak` of the previous save
-- `guarded.gd`, for numbers like gold that you don't want found easily with a memory scanner
+```bash
+python godot_audit.py scan path/to/export
+python godot_audit.py scan game.pck --saves path/to/saves
+```
 
-Python 3.8+ and no Python packages. `harden` needs `openssl` on your PATH (on Windows it comes with Git, use Git Bash).
+The scanner reports plain `.gd` scripts, recognized secret patterns, JSON save
+files, and content it could not inspect. It exits with status `1` when it finds
+a possible secret, so it can be used as a CI check. Secret values are masked in
+the report.
 
-## Usage
+## Generate optional hardening helpers
 
-    python godot_audit.py scan path/to/export
-    python godot_audit.py scan game.pck --saves path/to/saves
-    python godot_audit.py harden path/to/export --out hardening
+The `harden` command creates an integrity autoload, a signed manifest, and a
+helper for guarded values. It requires OpenSSL on `PATH`.
 
-`scan` exits with code 1 if it finds a possible secret, so you can use it in CI.
+```bash
+python godot_audit.py harden path/to/export --out hardening
+```
 
-After `harden`:
+1. Copy `hardening/integrity.gd` and, if needed, `hardening/guarded.gd` into
+   your Godot project.
+2. Add `integrity.gd` as an autoload named `Integrity`, then export the game.
+3. Run `harden` again against the exported files, using the same output folder.
+4. Ship `integrity.json` and `integrity.sig` beside the game executable. Keep
+   `private.pem` secret and never ship it.
 
-1. Copy `hardening/integrity.gd` into your project and add it as an autoload called `Integrity`.
-2. Export your game.
-3. Run `harden` again on the export (same `--out`, the keys are kept).
-4. Ship `integrity.json` and `integrity.sig` next to the executable.
+Use `--strict` to make the generated autoload close the game when verification
+fails, or `--tag tester07` to label a build. Pass these options on the run that
+generates the script you copy into your project.
 
-Use `--strict` if the game should close when the check fails. By default it only logs a warning and lists the files in `Integrity.failed_files`, so you can react however you like.
+```bash
+python godot_audit.py harden path/to/export --out hardening --strict --tag tester07
+```
 
-`--tag tester07` bakes a label into `Integrity.BUILD_TAG`. Give each tester their own export and a leaked copy can be traced, as long as nobody edits the label out.
+## What it checks
 
-`--strict` and `--tag` have to be on the run that makes the `integrity.gd` you copy into the project.
+- Plain `.gd` scripts and readable strings in supported pack contents.
+- Common key and token formats, including API keys, webhooks, and private-key
+  headers. Detection is pattern-based and can miss secrets or report false
+  positives.
+- JSON-formatted `.json`, `.save`, `.sav`, and `.dat` files in the game folder,
+  or in a directory passed with `--saves`.
+- Integrity hashes for game files and `override.cfg`; the manifest is signed
+  with a locally generated RSA key.
 
-Guarded numbers (copy `guarded.gd` into your project):
+To keep saves safe across rebuilds, the generated helpers reuse the save
+encryption key already present in `integrity.gd`. Back up the generated
+`hardening/` directory securely: it contains `private.pem` and the save key.
+Do not commit it.
 
-    var gold := Guarded.new(500)
-    gold.set_value(gold.get_value() - 100)
-    if gold.tampered: print("someone edited memory")
+## Security limits
 
-Saving and loading:
+The signing key protects the manifest from undetected edits; it does not make
+the client tamper-proof. The game contains the save-encryption key, and a
+determined attacker can inspect or patch client-side checks. `Guarded` values
+only slow simple memory searches. Keep valuable secrets, online scores, and
+purchase decisions on a server.
 
-    Integrity.save_data("user://slot1.sav", {"gold": 50})
-    var data = Integrity.load_data("user://slot1.sav")  # null if edited
+Encrypted pack entries are skipped. Compressed `.gdc` scripts require Python
+3.14+ or the optional `zstandard` package to inspect; skipped files are listed
+in the report. The parser and generated GDScript have not been validated across
+a wide range of real exports and Godot versions. Godot 4 is the target;
+hardening is intended for Windows and Linux exports, not macOS.
 
-Don't commit your generated `hardening/` folder. It has your save key and `private.pem` in it. Back it up somewhere safe, and never ship `private.pem`.
+## Development
 
-## What it doesn't do
+Run the test suite with Python's built-in test runner:
 
-The save key is inside your game, so anyone who digs it out can read and edit saves. They can't sign a new file list without your private key, but they can still patch the check out. Guarded numbers only slow down simple memory scanning. Real secrets belong on a server.
+```bash
+python -m unittest -v
+```
 
-Encrypted files aren't scanned. Compressed `.gdc` scripts need Python 3.14+ or the `zstandard` package, otherwise they're skipped. The report lists what was skipped. In compiled scripts variable names are scrambled, so only keys with a known format are likely to be found. Key detection is pattern matching, so expect misses and some false positives.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and contribution guidance.
 
-Godot 4 is the target. `harden` is meant for Windows and Linux exports and won't work on macOS yet. The pck parser is tested on files built by the test script, not yet on a wide range of real exports. The GDScript hasn't been run in the engine yet. Bug reports are welcome.
+## License
 
-## Going further
-
-Turn on PCK encryption in Godot so the key and your scripts are harder to get at. It needs export templates compiled with your own key, see the Godot docs. Anything that really matters, like online scores or purchases, should be checked on a server.
-
-## Please
-
-Only use this on your own games or ones you have permission to test. It doesn't decrypt or bypass anything.
-
-Not affiliated with the Godot project.
-
-## Tests
-
-    python -m unittest
+MIT. See [LICENSE](LICENSE).

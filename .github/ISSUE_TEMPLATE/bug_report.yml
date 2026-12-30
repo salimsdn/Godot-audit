@@ -1,0 +1,36 @@
+name: Bug report
+description: Report a reproducible problem in a scan or generated helper.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Do not include real secrets, private keys, game exports, or player save data.
+  - type: input
+    id: python
+    attributes:
+      label: Python and operating system
+      placeholder: Python 3.12, Windows 11
+    validations:
+      required: true
+  - type: input
+    id: godot
+    attributes:
+      label: Godot version (if relevant)
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Use a minimal synthetic example where possible.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Sanitized output
+      description: Remove paths, tokens, and any other private data before posting.
