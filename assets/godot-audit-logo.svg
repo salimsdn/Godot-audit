@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">Godot Audit mark</title>
+  <desc id="desc">A magnifying lens scanning a game asset inside a protective outline.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#111a2e"/>
+      <stop offset="1" stop-color="#20294a"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#72f0d0"/>
+      <stop offset="1" stop-color="#aaa0ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="152" height="152" rx="38" fill="url(#bg)"/>
+  <path d="M80 19 126 37v37c0 30-18 52-46 67-28-15-46-37-46-67V37z" fill="#151e35" stroke="#72f0d0" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m58 55 17-9 17 9v20L75 84 58 75z" fill="#72f0d0"/>
+  <path d="m75 84 17-9v20l-17 9z" fill="#62b9c5"/>
+  <path d="m58 75 17 9v11l-17-9z" fill="#9b8cff"/>
+  <path d="M75 57v20m-15-4 15 8 15-8" fill="none" stroke="#17243a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="101" cy="91" r="25" fill="#151e35" fill-opacity=".94" stroke="url(#lens)" stroke-width="5"/>
+  <path d="m119 109 16 16" fill="none" stroke="#aaa0ff" stroke-width="8" stroke-linecap="round"/>
+  <path d="M89 91h24m-12-12v24" fill="none" stroke="#72f0d0" stroke-width="2" stroke-linecap="round" opacity=".92"/>
+  <circle cx="101" cy="91" r="4" fill="#72f0d0"/>
+</svg>

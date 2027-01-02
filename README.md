@@ -1,4 +1,4 @@
-# Godot Audit
+# <img src="assets/godot-audit-logo.svg" alt="" width="56" valign="middle"> Godot Audit
 
 [![Tests](https://github.com/salimsdn/Godot-audit/actions/workflows/tests.yml/badge.svg)](https://github.com/salimsdn/Godot-audit/actions/workflows/tests.yml)
 ![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white)
@@ -12,6 +12,10 @@ integrity-checking and save-handling GDScript helpers.
 > This is a lightweight inspection aid, not DRM, anti-cheat, or a substitute
 > for server-side validation. Use it only on games you own or have permission
 > to assess.
+
+## How it works
+
+![Diagram showing Godot Audit scanning game exports for readable content, likely secrets, and JSON saves, with an optional hardening workflow](assets/godot-audit-overview.svg)
 
 ## Quick start
 

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" role="img" aria-labelledby="title desc">
+  <title id="title">How Godot Audit works</title>
+  <desc id="desc">Game exports and optional save folders flow into a scanner that checks readable content, likely secrets, and JSON saves, then produces a masked report. A separate optional hardening path hashes protected files and creates a signed manifest and GDScript helpers.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#10182b"/>
+      <stop offset="1" stop-color="#151c33"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#72f0d0"/>
+      <stop offset="1" stop-color="#a69cff"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#72f0d0"/>
+    </marker>
+    <style>
+      text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .label { fill: #8e9bb8; font-size: 13px; font-weight: 700; letter-spacing: 1.8px; }
+      .title { fill: #f1f5ff; font-size: 25px; font-weight: 700; }
+      .body { fill: #c0c9dc; font-size: 17px; }
+      .small { fill: #98a6c1; font-size: 14px; }
+      .card { fill: #1a243b; stroke: #33405d; stroke-width: 1.5; }
+      .inner { fill: #202c45; stroke: #34415f; stroke-width: 1; }
+    </style>
+  </defs>
+  <rect width="1200" height="850" rx="28" fill="url(#background)"/>
+  <circle cx="1110" cy="95" r="112" fill="#a69cff" opacity=".055"/>
+  <circle cx="88" cy="510" r="140" fill="#72f0d0" opacity=".035"/>
+  <text x="56" y="66" class="label" fill="#72f0d0">GODOT AUDIT · PROJECT OVERVIEW</text>
+  <text x="56" y="112" class="title" font-size="34">See what ships. Know what to protect.</text>
+  <text x="56" y="146" class="body">Inspect readable game content, then optionally generate integrity and save-handling helpers.</text>
+
+  <text x="56" y="194" class="label">INSPECT · PYTHON STANDARD LIBRARY</text>
+  <rect x="48" y="214" width="270" height="290" rx="18" class="card"/>
+  <text x="72" y="252" class="title">Inputs</text>
+  <rect x="68" y="272" width="230" height="70" rx="12" class="inner"/>
+  <rect x="84" y="290" width="30" height="34" rx="5" fill="#273957" stroke="#72f0d0" stroke-width="1.5"/>
+  <path d="M91 299h16m-16 7h16m-16 7h10" stroke="#72f0d0" stroke-width="2" stroke-linecap="round"/>
+  <text x="128" y="301" class="body" font-weight="700">PCK / executable</text>
+  <text x="128" y="322" class="small">Including embedded packs</text>
+  <rect x="68" y="354" width="230" height="62" rx="12" class="inner"/>
+  <path d="M85 371h15l6 6h16v24H85z" fill="#273957" stroke="#a69cff" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="132" y="380" class="body" font-weight="700">Project / export folder</text>
+  <text x="132" y="401" class="small">Loose files are scanned too</text>
+  <rect x="68" y="428" width="230" height="54" rx="12" class="inner"/>
+  <circle cx="94" cy="455" r="12" fill="none" stroke="#72f0d0" stroke-width="2"/>
+  <path d="M94 448v8l5 3" fill="none" stroke="#72f0d0" stroke-width="2" stroke-linecap="round"/>
+  <text x="119" y="461" class="body">Optional <tspan font-family="monospace">--saves</tspan> folder</text>
+
+  <path d="M319 359h43" fill="none" stroke="#72f0d0" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="374" y="214" width="390" height="290" rx="18" fill="#18253a" stroke="#72f0d0" stroke-opacity=".65" stroke-width="1.7"/>
+  <circle cx="416" cy="257" r="20" fill="#223b4a"/>
+  <circle cx="415" cy="256" r="9" fill="none" stroke="#72f0d0" stroke-width="2.5"/>
+  <path d="m422 263 7 7" stroke="#72f0d0" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="450" y="265" class="title">Audit scanner</text>
+  <text x="402" y="310" class="body"><tspan fill="#72f0d0">01</tspan><tspan dx="12">Read scripts and printable strings</tspan></text>
+  <text x="402" y="353" class="body"><tspan fill="#72f0d0">02</tspan><tspan dx="12">Match common key / token patterns</tspan></text>
+  <text x="402" y="396" class="body"><tspan fill="#72f0d0">03</tspan><tspan dx="12">Find JSON-formatted save files</tspan></text>
+  <text x="402" y="439" class="body"><tspan fill="#f5c46a">!</tspan><tspan dx="16">List encrypted / skipped content</tspan></text>
+  <text x="402" y="478" class="small">Pattern-based checks can miss or flag content.</text>
+
+  <path d="M765 359h43" fill="none" stroke="#72f0d0" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="820" y="214" width="332" height="290" rx="18" class="card"/>
+  <text x="848" y="252" class="title">Actionable report</text>
+  <circle cx="852" cy="294" r="5" fill="#72f0d0"/><text x="870" y="300" class="body">Readable scripts &amp; strings</text>
+  <circle cx="852" cy="337" r="5" fill="#f5c46a"/><text x="870" y="343" class="body">Possible secrets masked</text>
+  <circle cx="852" cy="380" r="5" fill="#a69cff"/><text x="870" y="386" class="body">JSON saves &amp; skipped files</text>
+  <rect x="844" y="419" width="284" height="60" rx="12" fill="#202c45"/>
+  <text x="864" y="444" class="small">CI-friendly exit status</text>
+  <text x="864" y="466" fill="#72f0d0" font-size="16" font-weight="700">1 when a possible secret is found</text>
+
+  <path d="M56 554h1088" stroke="#34405b" stroke-width="1"/>
+  <text x="56" y="594" class="label" fill="#a69cff">OPTIONAL HARDENING · REQUIRES OPENSSL</text>
+  <rect x="48" y="618" width="1104" height="171" rx="18" class="card"/>
+
+  <rect x="76" y="657" width="220" height="96" rx="14" class="inner"/>
+  <path d="M98 680h22l8 8h26v38H98z" fill="#273957" stroke="#a69cff" stroke-width="2" stroke-linejoin="round"/>
+  <text x="168" y="698" class="body" font-weight="700">Export folder</text>
+  <text x="168" y="722" class="small">Game files to protect</text>
+
+  <path d="M299 705h64" fill="none" stroke="#a69cff" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="374" y="657" width="300" height="96" rx="14" class="inner"/>
+  <path d="M398 682h28v34h-28zM404 690h16m-16 7h16m-16 7h12" fill="none" stroke="#72f0d0" stroke-width="2" stroke-linecap="round"/>
+  <text x="445" y="698" class="body" font-weight="700">Hash protected files</text>
+  <text x="445" y="722" class="small">SHA-256 manifest, signed locally</text>
+
+  <path d="M677 705h64" fill="none" stroke="#a69cff" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="752" y="657" width="368" height="96" rx="14" class="inner"/>
+  <path d="M779 680 797 674l18 6v15c0 12-7 21-18 27-11-6-18-15-18-27z" fill="none" stroke="#72f0d0" stroke-width="2" stroke-linejoin="round"/>
+  <path d="m788 697 6 6 11-12" fill="none" stroke="#72f0d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="831" y="695" class="body" font-weight="700">Signed manifest + helpers</text>
+  <text x="831" y="720" class="small">Integrity check · guarded values · save handling</text>
+
+  <text x="56" y="822" class="small">Hardening raises the bar against casual edits; it cannot make a client-side game tamper-proof.</text>
+</svg>
