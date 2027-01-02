@@ -40,8 +40,8 @@
   <text x="128" y="322" class="small">Including embedded packs</text>
   <rect x="68" y="354" width="230" height="62" rx="12" class="inner"/>
   <path d="M85 371h15l6 6h16v24H85z" fill="#273957" stroke="#a69cff" stroke-width="1.5" stroke-linejoin="round"/>
-  <text x="132" y="380" class="body" font-weight="700">Project / export folder</text>
-  <text x="132" y="401" class="small">Loose files are scanned too</text>
+  <text x="132" y="380" class="body" font-weight="700">Loose files</text>
+  <text x="132" y="401" class="small">Project / export folder</text>
   <rect x="68" y="428" width="230" height="54" rx="12" class="inner"/>
   <circle cx="94" cy="455" r="12" fill="none" stroke="#72f0d0" stroke-width="2"/>
   <path d="M94 448v8l5 3" fill="none" stroke="#72f0d0" stroke-width="2" stroke-linecap="round"/>
@@ -89,7 +89,7 @@
   <path d="M779 680 797 674l18 6v15c0 12-7 21-18 27-11-6-18-15-18-27z" fill="none" stroke="#72f0d0" stroke-width="2" stroke-linejoin="round"/>
   <path d="m788 697 6 6 11-12" fill="none" stroke="#72f0d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="831" y="695" class="body" font-weight="700">Signed manifest + helpers</text>
-  <text x="831" y="720" class="small">Integrity check · guarded values · save handling</text>
+  <text x="831" y="720" class="small">Integrity · guarded values · save helpers</text>
 
   <text x="56" y="822" class="small">Hardening raises the bar against casual edits; it cannot make a client-side game tamper-proof.</text>
 </svg>
